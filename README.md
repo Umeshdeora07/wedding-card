@@ -18,3 +18,13 @@ A second invitation: a cartoon walk from the street, through the family's own ga
 - **Artwork:** drawn by code in `tools/house/*.js`. `cd tools/house && node render.js` redraws every picture and packs it into `house/assets`.
 - **Music:** `python3 tools/house/score.py /tmp/story.wav` composes it again (needs numpy, scipy, ffmpeg). It follows the story second by second, so a different song needs the same scene times.
 - **Video:** serve this folder, then `node tools/house/film.js http://localhost:8000/house/index.html 0 86 part.mp4` saves the pictures; add `house/assets/story.mp3` with ffmpeg.
+
+## The mirror palace film (`tools/mahal/`)
+
+A third invitation, for now only as an upright video of 90 seconds with music: one small lamp lights a palace of mirrors, the same mirrors fly from picture to picture, and two flames walk the seven circles and become one. The video files are not kept here; these are the sources that draw it.
+
+- **Change words or dates:** the `DAYS` and `ROOMS` blocks at the top of `tools/mahal/story.js`.
+- **Look at one moment:** serve this folder and open `tools/mahal/film.html?t=61` (61 = second).
+- **Pictures:** `python3 tools/mahal/pictures.py` cuts the drawings into glass again and saves `mosaic.js` (needs numpy, scipy, shapely, fonttools, uharfbuzz).
+- **Music:** `python3 tools/mahal/score.py song.wav` composes it (100 beats a minute, raga Yaman). Each round of the seven circles sounds one note of the scale, so scene lengths in `story.js` and `score.py` belong together.
+- **Video:** `node tools/mahal/film.js http://localhost:8000/tools/mahal/film.html picture.mp4` draws every picture (about ten minutes, needs playwright and ffmpeg); then join it with `song.wav` in ffmpeg.
