@@ -280,12 +280,12 @@ const inside=(t,a)=>{
  for(const z of[1100,900,700])for(const x of[188,1272])hang('strand-w',x,-150,z,{s:2});
  for(let i=0;i<17;i++)add(()=>light(940+i*20,730-i*23.6-44,HB-4,22,.45+.2*sin(a*7+i*1.9)));
  [[470,1120,0],[600,1180,1],[850,1180,2],[1010,1090,3],[360,1000,2],[1130,960,0]].forEach(([x,z,i])=>{line3([x,-160,z],[x,-70,z],'#7a4a34',1);hang('lantern-'+i,x,-82,z,{s:1.35,r:.05*sin(a*1.1+x)})});for(let k=0;k<6;k++){const l=ROPES.slice(k*(k<4?13:0)+(k>3?52+(k-4)*11:0),k<4?k*13+13:52+(k-3)*11).filter(p=>p[2]>C.z+40).map(p=>P(...p));if(l.length<2)continue;g.beginPath();l.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle='#8a5a3a';g.lineWidth=1;g.stroke();l.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1]+3*p[2],3.6*p[2],0,7);g.fillStyle=['#ffc64a','#ffdf8a','#ff9f4a'][(i+k)%3];g.fill();g.stroke()})}add(()=>bulbs(ROPES,a,13,.8));
- for(let i=0;i<8;i++)for(const x of[596,872])lamp(x+(x<700?-1:1)*i*2,730,470+i*62,.62,a,i+x);man('grandpa',L?1040:905,730,1130,{s:.98});man('thali',586+10*sin(a*.5),730,1080,{s:1,r:.015*sin(a*3)});man('l1',L?1120:962,730,1040,{r:.03*sin(a*2)});man('g2',L?420:508,730,1050,{r:.03*sin(a*2+1)});{const x=1130-(t-17.5)*76;if(x>200)man('kid-run',x,730-Math.abs(sin(a*7))*7,1186,{s:.95,flip:1})}
+ {const x=1130-(t-17.5)*76;if(x>200)man('kid-run',x,730-Math.abs(sin(a*7))*7,1186,{s:.95,flip:1})}for(let i=0;i<8;i++)for(const x of[596,872])lamp(x+(x<700?-1:1)*i*2,730,470+i*62,.62,a,i+x);man('grandpa',L?1040:905,730,1130,{s:.98});const by=ss(t,25.6,27.4);man('thali',586+6*sin(a*.5)+116*by,730-Math.abs(sin(by*PI*5))*4,1080+76*by,{r:.015*sin(a*3)});man('l1',L?1120:962,730,1040,{r:.03*sin(a*2)});man('g2',L?410:508-104*by,730-Math.abs(sin(by*PI*5))*4,1050+90*by,{r:.03*sin(a*2+1)});
  // white pillars, then the passage behind the gate
  if(C.z<420){put('pillar',556,732,420,{ax:0,s:.955});put('pillar',910,732,420,{ax:0,s:.955,flip:1})}
  if(C.z<410){wallz(560,372,730,0,420,['#bfa88a','#fbf0da','#e9d5b2']);wallz(906,372,730,0,420,['#b39c80','#f7ead2','#dcc6a2']);flat(372,560,906,0,420,['#8f7c69','#d9c5a4']);for(const x of[560,906])face([[x,706,0],[x,706,420],[x,730,420],[x,730,0]],'#a4705a');add(()=>light(733,388,300,90,.3));
   for(const z of[390,300,210,120,40])for(const x of[567,899])hang('strand',x,376,z,{s:.95,r:.02*sin(a*1.5+z)});man('host-1',640,730,350);man('host-2',834,730,350,{});put('scooter',604,735,190,{s:.92})}
- {const w=ss(t,28.4,29.8);if(w>0){g.globalAlpha=w;g.fillStyle='#fffdf2';g.fillRect(0,0,W,H);g.globalAlpha=1}}};
+ {const w=ss(t,28.8,29.85);if(w>0){g.globalAlpha=w;g.fillStyle='#fffdf2';g.fillRect(0,0,W,H);g.globalAlpha=1}}};
 
 /* ---------- 3. one room for each celebration ---------- */
 const beat=a=>a*BPS,hop=(a,i=0)=>Math.abs(sin((beat(a)+i*.5)*PI)),side=(a,i=0)=>Math.floor(beat(a)/2+i*.37)%2;
@@ -319,7 +319,7 @@ const rooms=(t,a)=>{let i=0;while(i<6&&t>=BT[i+1])i++;let x=i,sw=0;const near=t-
   if(up>0){face([[X-w,top-34,bz],[X+w,top-34,bz],[X+w,top+8,bz],[X-w,top+8,bz]],'#f3bfa8','#6b3a40');for(let k=-16;k<=16;k++){const u=P(X+k*40,top-34,bz),s=u[2];g.beginPath();g.moveTo(u[0]-15*s,u[1]);g.lineTo(u[0]-15*s,u[1]-18*s);g.arc(u[0],u[1]-18*s,15*s,PI,0);g.lineTo(u[0]+15*s,u[1]);g.fillStyle='#ffd8c6';g.fill();g.strokeStyle='#6b3a40';g.lineWidth=1.2;g.stroke()}}
   g.restore()}
  for(let q=0;q<6;q++){const x=(q+.5)*SP,s=P(x,0,-10);if(Math.abs(s[0]-W/2)>W)continue;face([[x-5,0,-10],[x+5,0,-10],[x+5,0,C.z+40],[x-5,0,C.z+40]],'#e9bfa6','#8a5a4c');put('column',x,14,-10,{s:1.05})}
- const w=1-ss(t,30,31.1);if(w>0){g.globalAlpha=w;g.fillStyle='#fffdf2';g.fillRect(0,0,W,H);g.globalAlpha=1}};
+ const w=1-ss(t,29.95,30.85);if(w>0){g.globalAlpha=w;g.fillStyle='#fffdf2';g.fillRect(0,0,W,H);g.globalAlpha=1}};
 
 /* ---------- one frame ---------- */
 const PET=[];const toss=(x,y,n=16)=>{if(calm)return;for(let i=0;i<n;i++)PET.push({x,y,vx:(Math.random()-.5)*300,vy:-Math.random()*300-60,r:Math.random()*7,w:(Math.random()-.5)*8,s:(4+Math.random()*4)*U,c:['#ec4f86','#ffc21f','#fff4dc','#f59a14'][i%4],l:1.8+Math.random()})};
