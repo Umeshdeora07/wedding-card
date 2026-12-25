@@ -247,7 +247,7 @@ for c in(0,1):
 out=out[:N]
 g=np.ones(N); tt=np.arange(N)/SR; g*=np.interp(tt,[0,4.5,5,12.4,12.6,17.4,17.6,27.5,30,34.9,35.1,39.9,40,45,55,55.1,62.4,62.6,67.5,70,80,80.1,120],[1.15,1.15,1.1,1.1,1.2,1.2,1.05,1.05,1.2,1.2,1.25,1.25,.86,.84,.8,1.1,1.1,.95,.95,.84,.86,1.05,1.05]); out*=g[:,None]
 out=high(out.T,28).T; out[:300]*=np.linspace(0,1,300)[:,None]; out[-3500:]*=np.linspace(1,0,3500)[:,None]
-out=out/np.percentile(np.abs(out),99.7); out=np.tanh(out*.95); out*=.9/np.abs(out).max()
+out=out/np.percentile(np.abs(out),99.9); out=np.tanh(out*.85); out*=.74/np.abs(out).max()   # headroom, so small speakers do not crackle
 w=sys.argv[1]; wavfile.write(w,SR,(out*32767).astype(np.int16)); here=os.path.dirname(os.path.abspath(__file__))
 subprocess.run(['ffmpeg','-v','error','-y','-i',w,'-b:a','128k',here+'/../../house/assets/story.mp3'],check=True)
 for a,b in((0,5),(5,12.5),(12.5,17.5),(17.5,27.5),(27.5,30),(30,35),(35,40),(40,45),(45,50),(50,55),(55,62.5),(62.5,67.5),(67.5,70),(70,80),(80,120)):
