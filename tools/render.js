@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+path.join(__dirname,'art.html'));
+const only=process.argv.slice(2);for(const n of await p.evaluate('names')){if(only.length&&!only.includes(n))continue;const d=await p.evaluate(n=>run(n),n);const m=d.match(/^data:image\/(\w+);base64,(.*)$/s);const f=path.join(__dirname,'../assets',n+'.'+(m[1]=='jpeg'?'jpg':m[1]));fs.writeFileSync(f,Buffer.from(m[2],'base64'));console.log(n,fs.statSync(f).size>>10,'KB')}if(!only.length||only.includes('share')){const q=await b.newPage({viewport:{width:1200,height:630}});await q.goto('file://'+path.join(__dirname,'share.html'));await q.evaluate(()=>document.fonts.ready);await q.screenshot({path:path.join(__dirname,'../assets/share.jpg'),type:'jpeg',quality:84});console.log('share')}
+await b.close()})()
