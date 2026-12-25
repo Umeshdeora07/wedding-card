@@ -186,7 +186,7 @@ put(flute([(69,1,.55),(73,.5,.6),(76,1.5,.75),(74,2,.7)]),bt(.4),.15,-.1,.9)
 for i in range(15): m=YAM[::-1][min(len(YAM)-1,i)]; t=T(1.1); put(np.sin(2*np.pi*f(m-3 if m-3 in YAM else m)*t)*np.exp(-t*7),1.72+i*.128,.030+.0016*i,.5*np.sin(i*.9),.9)
 LIT=6*B+.05
 fwoom(LIT,.42); put(dha(.8),LIT,.28,0,.3); put(temple(74,.8),LIT,.22,0,.9); run_up(LIT+.28,[62,66,69,73,76,78,80,81,83,85,88,90,92,93],.075,.19); shimmer(LIT+.25,60,.040,2.2)
-pad(D,LIT+.2,2.6,.024); chords([(E,4)],12,.022,.10); arp(D,8,.10,8)
+pad(D,LIT+.2,2.6,.024); chords([(A,2),(E,2)],12,.022,.10); arp(D,8,.10,8)
 lead(t1+t2,8,'f'); sant(t1+t2,8,.16,False); tabla(12,1,.45)
 # ==== Ganesh (9.6-16.8)
 for b,v in((16,1),(20,.6),(24,.8)): put(temple(69 if b!=20 else 74,v),bt(b),.24,(-.2,.3,-.3)[b//4-4],.9)
@@ -230,7 +230,7 @@ for q in range(1,12,2): put(clap(.8),bt(68+q),.22,.35,.4)
 # ==== Barat (48-55.2): the brass band
 for i in range(12): put(tili(.4+.05*i),bt(79)+i*B/12,.3,.1,.25)
 dhol(80,3,1.12,(0,3,6,8,10,11,14)); m3=t1+t2+t4; put(brass([(m,d,v*.97) for m,d,v in m3]),bt(80),.42,.12,.35); put(brass([(m,d,v*.8) for m,d,v in under(m3)]),bt(80),.29,-.3,.35)
-put(brass([(50,2,.7),(57,2,.7),(52,2,.7),(59,2,.7),(57,2,.7),(50,1.5,.75),(None,.5,0)]),bt(80),.28,-.05,.3); chords([(D,4),(E,4),(A,2),(D,2)],80,.014,0)
+put(brass([(50,2,.7),(57,2,.7),(57,2,.7),(52,2,.7),(57,2,.7),(50,1.5,.75),(None,.5,0)]),bt(80),.28,-.05,.3); chords([(D,4),(A,2),(E,2),(A,2),(D,2)],80,.014,0)
 for q in range(12): put(hat(1.2,16),bt(80+q),.12,.35,.3)
 for i,t0 in enumerate((48.4,50.1,51.8,53.3)): put(whistle(),t0,.05,(-.5,.5)[i%2],.5); put(boom(),t0+.5,.15,(-.5,.5)[i%2],.5)
 # ==== seven circles, seven notes (55.2-64.8)
@@ -248,7 +248,7 @@ m5=[(81,.5,.9),(83,.5,.92),(85,.5,.95),(86,2,1),(85,.5,.9)]+t6+t8; strings(ch,b0
 b=b0
 for c,d in ch: [put(pluck(c[0]-12 if c[0]>49 else c[0],.8,.4,.992),bt(b+q),.34,-.05,.1) for q in np.arange(0,d,1)]; b+=d
 # ==== names again, all five days (72-90)
-b0=120; put(temple(74,.7),bt(b0),.18,0,.9); ch=[(D,4),(E,4),(BM,4),(A,2),(D,2)]; strings(ch,b0,.036); chords(ch,b0,.022,.125); lead(t1+t2+t3+t4,b0,'f',1.05); sant(t1+t2+t3+t4,b0,.22); tabla(b0,4,.8)
+b0=120; put(temple(74,.7),bt(b0),.18,0,.9); ch=[(D,4),(A,2),(E,2),(BM,4),(A,2),(D,2)]; strings(ch,b0,.036); chords(ch,b0,.022,.125); lead(t1+t2+t3+t4,b0,'f',1.05); sant(t1+t2+t3+t4,b0,.22); tabla(b0,4,.8)
 ch=[(E,2),(D,2),(A,2),(D,2)]; strings(ch,136,.034); chords(ch,136,.022,.12); lead(t7+t8,136,'f',1.0); put(low(shehnai(under(t7+t8)),2300),bt(136),.19,-.3,.65); tabla(136,2,.7)
 for m,b in((86,122),(90,126),(93,130),(86,134),(88,138),(90,141)): put(santoor(m,2.4,.65),bt(b),.17,-.3,.6)
 put(temple(74,.9),bt(144),.26,0,.95); put(temple(62,.8),bt(144),.2,0,.9); pad(D,bt(144),3.0,.026); strings([(D,4.2)],144,.034); run_up(bt(144)+.05,[62,66,69,74,78,81,86,90,93,98],.16,.2,.42); shimmer(bt(144)+.2,46,.026,2.6)
@@ -257,7 +257,7 @@ L=int(2.4*SR); t=np.arange(L)/SR; out=mix['dry'].copy()
 for c in(0,1):
     ir=band(nz(L)*np.exp(-t*2.6),250,5600,1); ir/=np.sqrt((ir**2).sum()); out[:,c]+=.62*fftconvolve(mix['wet'][:,c],ir)[:N+TAIL]
 out=out[:N]; tt=np.arange(N)/SR
-g=np.interp(tt,[0,3.5,3.8,9.4,9.8,16.6,17,26.2,26.8,33.3,33.6,40.7,40.8,47.9,48,55.1,55.4,62,64.6,64.8,72,72.4,86,90],[1.2,1.2,1.15,1.15,1.12,1.12,.98,.98,1.25,1.25,.98,.98,.95,.95,.96,.96,1.25,1.15,1.05,.90,.92,1.0,1.03,1.03]); out*=g[:,None]
+g=np.interp(tt,[0,3.5,3.8,9.4,9.8,16.6,17,26.2,26.8,33.3,33.6,40.7,40.8,47.9,48,55.1,55.4,62,64.6,64.8,72,72.4,86,90],[1.2,1.2,1.05,1.05,1.10,1.10,.86,.86,1.22,1.22,1.18,1.18,1.08,1.08,1.18,1.18,1.25,1.15,1.05,.90,.90,.90,.93,.95]); out*=g[:,None]
 out=high(out.T,28).T; out[:300]*=np.linspace(0,1,300)[:,None]; k=int(1.6*SR); out[-k:]*=(np.cos(np.linspace(0,np.pi,k))*.5+.5)[:,None]
 out=out/np.percentile(np.abs(out),99.9); out=np.tanh(out*.9); out*=.80/np.abs(out).max()
 wavfile.write(sys.argv[1],SR,(out*32767).astype(np.int16))
