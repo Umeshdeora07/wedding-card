@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Umesh weds Taniya</title>
-<meta name="claude:search" content="An animated Indian wedding invitation for Umesh and Taniya, April 2027. Guests pull a satin bow to part an embroidered lilac silk curtain, then scroll through the invitation, a calendar with hearts and a countdown, five hand fans that unfold for each function, and diyas to light. Music plays throughout. Also called a digital wedding card or shaadi e-invite.">
+<meta name="claude:search" content="An animated Indian wedding invitation for Umesh and Taniya, April 2027. Guests tap or pull a satin bow to part an embroidered lilac silk curtain, then scroll through the invitation, a calendar with hearts and a countdown, five hand fans that unfold for each function, and diyas to light. Music plays throughout. Also called a digital wedding card or shaadi e-invite.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="With folded hands and full hearts, our families invite you. Pull the bow to open.">
-<meta property="og:title" content="Umesh weds Taniya"><meta property="og:description" content="You are invited. Pull the bow to open."><meta property="og:type" content="website"><meta property="og:image" content="https://umeshdeora07.github.io/wedding-card/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="description" content="With folded hands and full hearts, our families invite you. Tap the bow to open.">
+<meta property="og:title" content="Umesh weds Taniya"><meta property="og:description" content="You are invited. Tap the bow to open."><meta property="og:type" content="website"><meta property="og:image" content="https://umeshdeora07.github.io/wedding-card/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#b7abf0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="only light">
+<script>document.documentElement.className='js wait';setTimeout(function(){document.documentElement.className='js'},16000)</script>
+<link rel="preload" as="style" href="assets/fonts.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="assets/fonts.css"></noscript>
 <style>
-:root{color-scheme:light;--h:1vh;--w:min(100vw,520px);--ink:#3d1c44;--berry:#8e1f66;--deep:#5f1044;--gold:#a9782c;--lilac:#c9bdf5;--paper:#fdf6f8;
+:root{color-scheme:only light;--h:1vh;--w:min(100vw,520px);--ink:#3d1c44;--berry:#8e1f66;--deep:#5f1044;--gold:#a9782c;--lilac:#c9bdf5;--paper:#fdf6f8;
 --serif:"Bodoni Moda",Didot,Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--hi:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 body{margin:0;background:#b7abf0;color:var(--ink);font:19px/1.5 "EB Garamond",Georgia,serif;overflow-x:hidden;overflow-x:clip}
 @supports(height:1svh){:root{--h:1svh}}
 @media(min-width:561px){:root{--w:min(520px,max(360px,calc(var(--h)*58)))}body{background:#a093de url(assets/silk.jpg) center/cover fixed}}
@@ -66,12 +67,16 @@ h2{font:400 40px/1.1 var(--serif);color:var(--ink)}h2 em{font:400 52px/1 var(--s
 .open .half{box-shadow:0 0 26px #3d1c4499}.open .half{transform:translateX(-104%) skewX(3deg)}.open .half+.half{transform:translateX(104%) skewX(-3deg)}
 .open .half::after,.open .folds{opacity:1}
 #cover.open{visibility:hidden;pointer-events:none}
+#cover{background:#b7abf0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#cover img{pointer-events:none}
+.face img{transition:opacity .8s}.js .face img:not(.ok){opacity:0}#bow{transition:opacity .8s}.title,.hero .top{transform-origin:50% 0}
+#hold{position:absolute;left:0;right:0;top:40%;opacity:0;pointer-events:none;transition:opacity .4s}
+.wait .face .title,.wait #bow,.wait #skip{opacity:0}.wait #hold{opacity:.75;animation:nudge 1.6s ease-in-out infinite}
 .pill{background:#fffafcee;border-radius:99px;padding:10px 18px;min-height:44px;font-size:17px;font-style:italic;box-shadow:0 3px 12px #3d1c4440}
-.next{position:absolute;bottom:14px;left:50%;translate:-50% 0;white-space:nowrap}.next svg{width:13px;margin-left:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;animation:nudge 1.8s ease-in-out infinite}
+.next{position:absolute;top:calc(var(--h)*100 - 14px);left:50%;transform:translate(-50%,-100%);white-space:nowrap}.next svg{width:13px;margin-left:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;animation:nudge 1.8s ease-in-out infinite}
 #skip{position:absolute;right:14px;bottom:14px;z-index:3}
 
 /* scene */
-.hero{height:calc(var(--h)*100);min-height:600px;position:relative;overflow:hidden}
+.hero{height:calc(var(--h)*100);min-height:560px;position:relative;overflow:hidden}
 .hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%;transform-origin:42% 85%;animation:near 26s ease-in-out infinite alternate}
 @keyframes near{to{transform:scale(1.07)}}
 .hero .v{position:absolute;top:-34px;width:36%;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}.hero .v.a{left:-22px}.hero .v.b{right:-22px;scale:-1 1;animation-delay:-3s}
@@ -90,7 +95,7 @@ section{padding:72px 24px;position:relative}
 .leafd{position:absolute;inset:0;padding:0;border-radius:12px;overflow:hidden;background:url(assets/silk.jpg) center/cover;transform-origin:0 50%;backface-visibility:hidden;transition:transform 2s cubic-bezier(.45,0,.2,1) .3s,visibility 0s 2.3s;box-shadow:0 14px 34px #5f104440}
 .leafd img{position:absolute;pointer-events:none}
 .in .leafd{transform:rotateY(-112deg);visibility:hidden}
-.seal{position:absolute;left:50%;top:44%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#d565aa,#8e1f66 48%,#5f1044);color:#fbe3b4;font:400 32px/1 var(--script);box-shadow:0 5px 12px #3d1c4477,inset 0 0 0 5px #8e1f66,inset 0 0 0 6px #e9c67c}
+.seal{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#d565aa,#8e1f66 48%,#5f1044);color:#fbe3b4;font:400 25px/1 var(--script);box-shadow:0 5px 12px #3d1c4477,inset 0 0 0 5px #8e1f66,inset 0 0 0 6px #e9c67c}
 
 .date{background:linear-gradient(#efe8fd,#f8dfea)}
 .arch{position:relative;max-width:390px;margin:74px auto 0;padding:58px 20px 26px;background:#fffcfa;border:1px solid #cfa35a;outline:1px solid #e6cb98;outline-offset:-8px;border-radius:190px 190px 12px 12px/120px 120px 12px 12px;box-shadow:0 14px 34px #5f104428}
@@ -139,6 +144,10 @@ footer .names{margin:16px 0}footer img{position:absolute;left:0;bottom:0;width:1
 .dock{position:fixed;bottom:0;height:0;z-index:16}
 #snd{position:absolute;left:10px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fffafcee;box-shadow:0 3px 12px #3d1c4440;padding:0;color:var(--berry)}
 #snd svg{width:24px;display:block;margin:auto}#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=true] .x{display:none}
+/* a phone held sideways */
+@media(orientation:landscape) and (max-height:480px){:root{--w:min(100vw,600px)}#cover{--w:100vw;--b:calc(var(--h)*20)}#bow{top:calc(var(--h)*48)}.title .gan{display:none}.c1,.c2{width:calc(var(--h)*62)}.leafd .c1,.leafd .c2{width:54%}.face .gar{display:none}.title{top:calc(var(--h)*8)}.title .names{font-size:clamp(42px,calc(var(--h)*16),64px)}
+ .title .names,.hero .names{display:flex;justify-content:center;align-items:center}.title .names i,.hero .names i{margin:0;gap:.3em}.title .names i::before,.title .names i::after,.hero .names i::before,.hero .names i::after{width:1.4em}.names b:first-child{margin:0}
+ .hero{height:auto;min-height:calc(var(--w)*1.25)}.hero h1{font-size:46px}}
 @media(max-width:350px){section{padding-inline:16px}.sheet{padding-inline:20px}.arch{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}#fall{display:none}}
 </style></head>
@@ -149,44 +158,44 @@ footer .names{margin:16px 0}footer img{position:absolute;left:0;bottom:0;width:1
 <linearGradient id="clay" x2="1" y2="1"><stop stop-color="#f3c777"/><stop offset=".5" stop-color="#c17a34"/><stop offset="1" stop-color="#7d3f1e"/></linearGradient>
 </defs></svg>
 
-<div id="cover" role="dialog" aria-label="Wedding card, closed">
- <div class="half"><div class="face"><div class="folds"></div><img class="c1" src="assets/corner.webp" alt=""><img class="c2" src="assets/corner.webp" alt=""><img class="gar" src="assets/garland.webp" alt="">
+<div id="cover" role="dialog" aria-label="Wedding card, closed"><svg id="hold" class="gan" viewBox="0 0 100 92" aria-hidden="true"><use href="#g"/></svg>
+ <div class="half"><div class="face"><div class="folds"></div><img class="c1" fetchpriority="low" src="assets/corner.webp" alt=""><img class="c2" fetchpriority="low" src="assets/corner.webp" alt=""><img class="gar" fetchpriority="low" src="assets/garland.webp" alt="">
   <div class="title"><svg class="gan" viewBox="0 0 100 92"><use href="#g"/></svg><p class="hi" lang="hi">शुभ विवाह</p><p class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></p><p class="when" data-day></p></div></div></div>
- <div class="half" aria-hidden="true"><div class="face"><div class="folds"></div><img class="c1" src="assets/corner.webp" alt=""><img class="c2" src="assets/corner.webp" alt=""><img class="gar" src="assets/garland.webp" alt="">
+ <div class="half" aria-hidden="true"><div class="face"><div class="folds"></div><img class="c1" fetchpriority="low" src="assets/corner.webp" alt=""><img class="c2" fetchpriority="low" src="assets/corner.webp" alt=""><img class="gar" fetchpriority="low" src="assets/garland.webp" alt="">
   <div class="title"><svg class="gan" viewBox="0 0 100 92"><use href="#g"/></svg><p class="hi" lang="hi">शुभ विवाह</p><p class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></p><p class="when" data-day></p></div></div></div>
- <button id="bow" aria-label="Pull the bow to open the card"><span class="rib l"></span><span class="rib r"></span><span class="pull"><img class="tl l" src="assets/tail.webp" alt="" draggable="false"><img class="tl r" src="assets/tail.webp" alt="" draggable="false"><img class="lp l" src="assets/loop.webp" alt="" draggable="false"><img class="lp r" src="assets/loop.webp" alt="" draggable="false"><img class="kn" src="assets/knot.webp" alt="" draggable="false"></span><span class="hint"><span>Pull the bow</span></span></button>
+ <button id="bow" aria-label="Open the card"><span class="rib l"></span><span class="rib r"></span><span class="pull"><img class="tl l" fetchpriority="high" src="assets/tail.webp" alt="" draggable="false"><img class="tl r" fetchpriority="high" src="assets/tail.webp" alt="" draggable="false"><img class="lp l" fetchpriority="high" src="assets/loop.webp" alt="" draggable="false"><img class="lp r" fetchpriority="high" src="assets/loop.webp" alt="" draggable="false"><img class="kn" fetchpriority="high" src="assets/knot.webp" alt="" draggable="false"></span><span class="hint"><span>Tap the bow</span></span></button>
  <button id="skip" class="pill">Skip opening</button>
 </div>
 
 <main>
-<header class="hero"><img class="bg" src="assets/scene.jpg" alt="Embroidered picture of the bride and groom from behind, hand in hand, facing a lake palace and a flower-covered mandap at sunset"><img class="v a" src="assets/sprig.webp" alt=""><img class="v b" src="assets/sprig.webp" alt="">
+<header class="hero"><img class="bg" fetchpriority="low" src="assets/scene.jpg" alt="Embroidered picture of the bride and groom from behind, hand in hand, facing a lake palace and a flower-covered mandap at sunset"><img class="v a" fetchpriority="low" src="assets/sprig.webp" alt=""><img class="v b" fetchpriority="low" src="assets/sprig.webp" alt="">
  <div class="top"><svg class="gan" viewBox="0 0 100 92" aria-hidden="true"><use href="#g"/></svg><p class="hi" lang="hi">॥ श्री गणेशाय नमः ॥</p><h1 class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></h1><p class="when" data-day></p></div><button class="pill next">Our invitation<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button></header>
 
-<section class="inv"><img class="sp r" src="assets/sprig.webp" alt=""><h2>Our <em>invitation</em></h2>
+<section class="inv"><img class="sp r" fetchpriority="low" src="assets/sprig.webp" alt=""><h2>Our <em>invitation</em></h2>
  <div class="door see"><div class="sheet"><p id="dear"><i>Dear family and friends,</i></p>
  <p style="margin-top:12px">With folded hands and full hearts, our families invite you to the wedding of</p>
  <p class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></p>
  <p>Come for the prayers, stay for the dancing, and bless them as they take their seven steps together.</p><hr>
  <p class="hi" lang="sa">मङ्गलं भगवान् विष्णुः<br>मङ्गलं गरुडध्वजः।<br>मङ्गलं पुण्डरीकाक्षः<br>मङ्गलाय तनो हरिः॥</p><hr>
  <p>With love,</p><p class="sc">Both our families</p></div>
- <button class="leafd" aria-label="Open the invitation"><img class="c1" style="top:0;left:0;width:54%" src="assets/corner.webp" alt=""><img class="c2" style="top:0;right:0;width:54%" src="assets/corner.webp" alt=""><img style="left:0;bottom:0;width:100%" src="assets/garland.webp" alt=""><span class="seal">U&amp;T</span></button></div></section>
+ <button class="leafd" aria-label="Open the invitation"><img class="c1" style="top:0;left:0;width:54%" fetchpriority="low" src="assets/corner.webp" alt=""><img class="c2" style="top:0;right:0;width:54%" fetchpriority="low" src="assets/corner.webp" alt=""><img style="left:0;bottom:0;width:100%" fetchpriority="low" src="assets/garland.webp" alt=""><span class="seal">U&amp;T</span></button></div></section>
 
-<section class="date"><img class="sp l" src="assets/sprig.webp" alt=""><h2>Save the <em>dates</em></h2>
+<section class="date"><img class="sp l" fetchpriority="low" src="assets/sprig.webp" alt=""><h2>Save the <em>dates</em></h2>
  <div class="arch see"><span class="seal" aria-hidden="true">U&amp;T</span><p class="mon">April <span id="yr"></span></p><div class="cal" id="cal"></div><p id="pick" aria-live="polite"></p></div>
  <div class="count" id="count" hidden></div></section>
 
-<section class="fun"><img class="sp r" src="assets/sprig.webp" alt=""><h2>The <em>celebrations</em></h2><div id="evs"></div></section>
+<section class="fun"><img class="sp r" fetchpriority="low" src="assets/sprig.webp" alt=""><h2>The <em>celebrations</em></h2><div id="evs"></div></section>
 
-<section class="wear"><img class="sp l" src="assets/sprig.webp" alt=""><h2>What to <em>wear</em></h2><p style="margin-top:8px">Only an idea. Come in whatever you love to dance in.</p><ul id="wear"></ul></section>
+<section class="wear"><img class="sp l" fetchpriority="low" src="assets/sprig.webp" alt=""><h2>What to <em>wear</em></h2><p style="margin-top:8px">Only an idea. Come in whatever you love to dance in.</p><ul id="wear"></ul></section>
 
 <section class="bless"><h2>Light a <em>diya</em></h2><p>Touch each lamp and say a little prayer for us.</p><div class="diyas" id="diyas"></div><p id="msg" aria-live="polite"></p>
  <div class="note"><label for="wish">Write us a wish</label><textarea id="wish" maxlength="400" placeholder="Dear Umesh and Taniya…"></textarea><a class="go" id="send" target="_blank" rel="noopener">Send on WhatsApp</a></div></section>
 
-<footer><p>Your blessings mean the world to us. We can’t wait to celebrate with you.</p><p class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></p><button class="pill" id="again">Shower petals</button><img src="assets/garland.webp" alt=""></footer>
+<footer><p>Your blessings mean the world to us. We can’t wait to celebrate with you.</p><p class="names"><b>Umesh</b><i>weds</i><b>Taniya</b></p><button class="pill" id="again">Shower petals</button><img fetchpriority="low" src="assets/garland.webp" alt=""></footer>
 </main>
 <canvas id="fall" aria-hidden="true"></canvas>
 <div class="dock"><button id="snd" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button></div>
-<audio id="song" src="assets/music.mp3" loop preload="auto"></audio>
+<audio id="song" src="assets/music.mp3" loop preload="none"></audio>
 <noscript><style>#cover{display:none}body.shut{overflow:auto;height:auto}.leafd{display:none}</style></noscript>
 
 <script>
@@ -203,9 +212,17 @@ const EVENTS=[
  {day:23,name:'Reception & Dinner',c:['#8c2f45','#f0a08e'],icon:'cups',time:'',place:'',text:'Meet the newlyweds, share a good meal and raise a toast to forever.',wear:'Rose, peach and evening silk'}];
 /* ====== END ====== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.documentElement.classList.add('js');document.body.classList.add('shut');
+document.body.classList.add('shut');
 const D=d=>new Date(YEAR,MONTH-1,d),wk=d=>D(d).toLocaleDateString('en-IN',{weekday:'long'}),mn=D(1).toLocaleDateString('en-IN',{month:'long'}),p2=n=>String(n).padStart(2,'0');
 const BIG=EVENTS.find(e=>e.main);$$('[data-day]').forEach(e=>e.textContent=`${BIG.day} ${mn} ${YEAR}`);$('#yr').textContent=YEAR;
+// screen: tablets, and phones set to "Desktop site", get the card filling the whole screen
+const R=document.documentElement;let Z=1;
+const room=()=>{const W=innerWidth,H=innerHeight;Z=W>560&&H>W*1.3?W/430:1;document.body.style.zoom=Z>1?Z:'';for(const [k,v] of [['--w',W],['--h',H/100]])Z>1?R.style.setProperty(k,v/Z+'px'):R.style.removeProperty(k)};
+// lettering: shrinks just enough to stay clear of the bow and the couple, whatever text size the phone is set to
+const fit=()=>{room();$$('.names').forEach(n=>{n.style.fontSize='';const w=n.getBoundingClientRect().width*.96,t=Math.max(...[...n.querySelectorAll('b')].map(b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width}))*(getComputedStyle(n).display=='flex'?2.6:1);if(t>w)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*w/t+'px'});
+ const squeeze=(e,end)=>{e.style.transform='';const k=Math.min(1,(end-e.offsetTop)/e.offsetHeight);if(k<1&&k>0)e.style.transform=`scale(${k})`};
+ $$('.face .title').forEach(t=>squeeze(t,$('#bow').offsetTop-6));
+ const h=$('.hero'),s=Math.max(h.clientWidth/1080,h.clientHeight/1920);squeeze($('.hero .top'),h.clientHeight-1920*s*.5-16)};
 // personal greeting: add #Sharma-Family to the end of the link
 const guest=(()=>{try{return decodeURIComponent(location.hash.slice(1)).replace(/[-_+]/g,' ').trim().slice(0,60)}catch{return''}})();
 if(guest)$('#dear i').textContent=`Dear ${guest},`;
@@ -249,7 +266,7 @@ const kick=()=>{if(opened&&!muted&&song.paused)play(true)};for(const t of['touch
 document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause();else if(want)song.play().catch(()=>{})});
 // petals
 const cv=$('#fall'),cx=cv.getContext('2d');let P=[],W,H,raf;const cols=['#f4a9cb','#e889b8','#fbd0e2','#c98be0'];
-const size=()=>{const d=Math.min(2,devicePixelRatio);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+const size=()=>{const d=Math.min(2,devicePixelRatio*Z);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};addEventListener('resize',()=>{fit();size()});
 const petal=(once,y)=>({x:(once?Math.random():Math.random()<.5?Math.random()*.13:1-Math.random()*.13)*W,y:y??-20-Math.random()*H*.6,s:5+Math.random()*7,v:.5+Math.random()*.9+(once?2:0),a:Math.random()*6,w:Math.random()*6,c:cols[Math.random()*4|0],once});
 const shower=n=>{if(!calm){for(let i=0;i<n;i++)P.push(petal(true));loop()}};
 const loop=()=>{if(!raf)raf=requestAnimationFrame(step)};
@@ -264,9 +281,14 @@ window.scrollTo(0,0);if('scrollRestoration'in history)history.scrollRestoration=
 const pull=d=>{const w=bow.clientWidth/2;bow.style.setProperty('--y',d+'px');bow.style.setProperty('--r',Math.atan2(d,w)+'rad');bow.style.setProperty('--s',Math.hypot(d,w)/w)};
 bow.onpointerdown=e=>{if(opened)return;y0=e.clientY;bow.classList.add('drag');try{bow.setPointerCapture(e.pointerId)}catch{}};
 const letGo=()=>{if(y0!==null){y0=null;bow.classList.remove('drag');open()}};
-bow.onpointermove=e=>{if(y0!==null){const d=Math.max(0,Math.min(70,e.clientY-y0));pull(d);if(d>=66)letGo()}};
+bow.onpointermove=e=>{if(y0!==null){const d=Math.max(0,Math.min(70,(e.clientY-y0)/Z));pull(d);if(d>=66)letGo()}};
 bow.onpointerup=letGo;
 bow.onpointercancel=()=>{y0=null;bow.classList.remove('drag');pull(0)};
-cover.onclick=open;$('#skip').onclick=e=>{e.stopPropagation();cover.style.display='none';open()};
+cover.oncontextmenu=e=>e.preventDefault();cover.onclick=open;$('#skip').onclick=e=>{e.stopPropagation();cover.style.display='none';open()};
+const letters=['400 60px "Pinyon Script"','400 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 40px "Bodoni Moda"'];
+const fonts=new Promise(ok=>{const go=()=>document.styleSheets.length>1?Promise.all([...letters.map(f=>document.fonts.load(f)),document.fonts.load('400 20px "Tiro Devanagari Hindi"','शुभ')]).then(ok,ok):setTimeout(go,60);go()});
+// each flower fades in as it arrives; the names and the bow appear as soon as they are ready
+$$('.face img').forEach(i=>{const ok=()=>i.classList.add('ok');i.complete?ok():(i.onload=i.onerror=ok)});
+fit();size();Promise.all([fonts,...$$('#bow img').map(i=>i.decode?i.decode().catch(()=>{}):0)]).then(()=>{fit();R.classList.remove('wait');setTimeout(()=>{if(!opened){song.preload='auto';song.load()}},1500)});
 }
 </script></body></html>
