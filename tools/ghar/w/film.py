@@ -64,14 +64,11 @@ def spill(I,k=1.,th=1.,cap=6.):
 def proj(d,P,W,H):
     v=np.asarray(P,float)-d[:3];z=v@d[3:6];z=np.where(np.abs(z)<1e-6,1e-6,z);return v@d[6:9]/z*d[12]+W/2,-(v@d[9:12])/z*d[12]+H/2,z
 def dirpoint(d,az,el,dist=3000.):return d[:3]+dist*np.array([math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el)])
-SPOTS={'pm':(342,100,384,228)}      # jewellery that pokes through the scarf: painted over with the cloth around it
+SPOTS={'pm':(332,96,386,232,95),'sis':(119,180,150,228,40)}      # jewellery that pokes through the scarf: painted over with the cloth around it
 def nospots(e,b):
     import cv2;from look import tone
-    x0,y0,x1,y1=b;c=e[y0:y1,x0:x1].copy();g=(np.clip(tone(c[...,:3]),0,1)*255).astype(np.uint8);m=np.abs(g.astype(np.int16)-cv2.medianBlur(g,41)).max(-1)>13;m=(cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)))
-    n,L,S,_=cv2.connectedComponentsWithStats(m);k=np.zeros_like(m)
-    for i in range(1,n):
-        if S[i,4]>=6 and c[...,3][cv2.dilate((L==i).astype(np.uint8),np.ones((9,9),np.uint8))>0].min()>.985 and S[i,0]>0 and S[i,1]>0 and S[i,0]+S[i,2]<m.shape[1] and S[i,1]+S[i,3]<m.shape[0]:k[L==i]=1
-    k=cv2.dilate(k,np.ones((7,7),np.uint8)).astype(np.float32)[...,None];q=0;w=0
+    x0,y0,x1,y1,lim=b;c=e[y0:y1,x0:x1].copy();g=(np.clip(tone(c[...,:3]),0,1)*255).astype(np.uint8);d=np.abs(g.astype(np.int16)-cv2.medianBlur(g,41)).max(-1);E=lambda m,n:cv2.dilate(m.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n)))
+    core=((d>lim)&(c[...,3]>.985)).astype(np.uint8);k=E(cv2.morphologyEx(((d>11)&(E(core,19)>0)).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),7).astype(np.float32)[...,None];q=0;w=0      # only what is far from the colour of the cloth: gold and hair, not its printed pattern
     for sg in(4.,9.,18.):f=cv2.GaussianBlur(c[...,:3]*(1-k),(0,0),sg);v=cv2.GaussianBlur((1-k)[...,0],(0,0),sg)[...,None];u=v**2*(1/sg);q=q+f/np.maximum(v,1e-5)*u;w=w+u
     k=cv2.GaussianBlur(k[...,0],(0,0),.8)[...,None];c[...,:3]=c[...,:3]*(1-k)+q/np.maximum(w,1e-7)*k
     e[y0:y1,x0:x1]=c;return e

@@ -125,9 +125,11 @@ def lady(M,nm,old=.10,skin='#d9a985',blouse='#d81e5b',skirtx='leh_orange',veil='
     if jewel>1:pendants(d,Tr,M['gold'],M['green'],.95,n1-.45,n1-2.5,n=11,s=1.15,name='harl',frac=.72);chain(d,Tr,M['gold'],.95,n1-.42,n1-2.42,.045,'har2',off=.05)
     if F:return d,Tr,n1,od
     hm=bl.hairbsdf('hair_f',.93,.5,.36,.5);scalp(d,bl.mat('scalpf','#120c0a',rough=.7),front=40 if cute else 45);tips=combed(d,hm,n=1900,front=42 if cute else 47,seed=3,r=.018,lift=(.02,.10))
-    ye=r.eyes[0][0][1]
+    ye=r.eyes[0][0][1];cp=np.asarray(next(q for q in d.parts if q['name']=='scalp')['v'])
+    for sd in(1,-1):          # the tip of the ear must not come through the hair: a little hair over it
+        q=np.array([ye+.32,.17]);S=cp[cp[:,0]*sd>.3];k=np.argsort(((S[:,1:]-q)**2).sum(1))[:4];d.add('earhair%d'%sd,*ball([S[k,0].mean(),*q],1.,16,12,(.07,.17,.20)),bl.mat('scalpf','#120c0a',rough=.7),only='head',sub=1)
     if hair=='bun':
-        R=np.random.default_rng(5);c=np.array([0,ye-.05,-1.55]);an=np.linspace(0,2*np.pi,26,endpoint=False);d.add('bun',*ball(c,.62,20,14,(1.05,1.,.72)),hm if False else bl.mat('bunhair','#17100d',rough=.45),only='head',sub=1);F=[];G=[]
+        R=np.random.default_rng(5);c=np.array([0,ye-.02,-1.17]);an=np.linspace(0,2*np.pi,26,endpoint=False);d.add('bun',*ball(c,.62,20,14,(1.05,1.,.72)),hm if False else bl.mat('bunhair','#17100d',rough=.45),only='head',sub=1);F=[];G=[]
         for i,q in enumerate(an):(F if i%2 else G).append(ball(c+[.72*np.cos(q),.70*np.sin(q),.02],.135,8,6))
         d.add('gajra',*join(F),M['jasmine'],only='head');d.add('gajra2',*join(G),M['marigold'],only='head')
     if hair=='braid':

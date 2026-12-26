@@ -36,7 +36,7 @@ The family's own house as a 3D cartoon, an upright video of 84 seconds in three 
 - **Change words or dates:** the `B` list in `tools/ghar/boards/mask.js` (what stands on the hanging boards) and `tools/ghar/voice/lines.py` (what the voice says).
 - **House and scenes:** `w/street.py`, `w/home.py`, `w/court.py`, `w/hall.py`, `w/recep.py` build the places in Blender (`pip install bpy`); `w/plates.py` draws them once from a few camera places, `w/pack.py` makes them ready.
 - **People:** `w/folk.py` (groom, bride, dancers, dhol player, DJ), `w/mare.py` (the horse), `w/poses.py` (how they move); `w/act.py` draws each of them as a short loop. The body is the free MakeHuman base mesh (makehumancommunity.org), read by `w/mhconv.py`.
-- **Film:** `w/path.py` is the camera, `w/film.py` says who stands where, when each board hangs and which scene comes when; `w/eng.py` and `w/fx.py` draw the pictures, petals, lamps and fireworks. `w/renderall.sh pieces 4` draws all 35 pieces in both languages, `join.sh` joins them with the sound.
+- **Film:** `w/path.py` is the camera, `w/film.py` says who stands where, when each board hangs and which scene comes when; `w/eng.py` and `w/fx.py` draw the pictures, petals, lamps and fireworks. `w/renderall.sh pieces 4` draws all 35 pieces in both languages, `joinall.sh` joins them, adds the sound and makes the large and the small files.
 - **Music:** `python3 music/score.py song.wav` composes it (100 beats a minute, an own melody in the style of Rajasthani Maand). Scene lengths and music belong together: one bar is 2.4 seconds.
 - **Paths:** the scripts expect to stand in `/tmp/ghar`.
 - **Name of the house:** the scripts say "परिवार भवन". Put the real name into `sign/sign.js`, `boards/mask.js` and `voice/lines.py` before drawing.
